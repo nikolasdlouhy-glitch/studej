@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Elektro studium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-touch-fullscreen" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Elektro">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="claude:search" content="Offline aplikace pro studium elektroniky a elektrotechniky s opakováním podle algoritmu FSRS. Přidáváš témata s poznámkami, aplikace skládá denní frontu podle pravděpodobnosti zapomenutí a měří čas studia. Tmavý design s růžovou, bez přihlášení, data zůstávají v telefonu. Data se automaticky ukládají do účtu Claude.">
+<style>
+:root{--bg:#0D0D0D;--card:#1A1A1A;--bd:#2E2E2E;--p:#F5B5C5;--on:#111;--soft:#2A1D22;--tx:#F2F2F2;--mu:#A3A3A3;--fa:#6B6B6B;--dg:#E5738A;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom))}
+main{padding:16px;max-width:640px;margin:0 auto;display:grid;gap:14px}
+h1{font-size:24px;margin:0}h2{font-size:18px;margin:0}.mu{color:var(--mu);font-size:14px}.fa{color:var(--fa);font-size:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;display:grid;gap:10px}
+input,textarea{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font:inherit}
+textarea{min-height:160px}label{font-size:13px;font-weight:600;color:var(--mu)}
+button{font:inherit;border:0;border-radius:12px;padding:14px;font-weight:700;cursor:pointer;background:var(--p);color:var(--on)}
+button.o{background:none;border:1px solid var(--p);color:var(--p)}button.d{background:none;border:1px solid var(--dg);color:var(--dg)}
+button.l{background:none;color:var(--dg);padding:4px 8px;font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--bg);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;color:var(--fa);border-radius:0;font-size:13px;padding:14px 4px}nav button.on{color:var(--p)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--bg);color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:500}
+.chip.on{background:var(--soft);border-color:var(--p);color:var(--p)}
+.bd{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--bd);color:var(--mu);margin-right:6px}.bd.n{background:var(--soft);color:var(--p)}
+.row{display:flex;gap:8px}.row>*{flex:1}.top{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.ban{background:#12261A;color:#6EE7A0;border:1px solid #1F5B38;padding:12px;border-radius:10px;font-size:14px}.sum{white-space:pre-wrap;line-height:1.5}
+.r1{background:#882942;color:#fff}.r2{background:#B54563;color:#fff}.r3{background:#DB7A94}.r4{background:#F5B5C5}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--bd);padding-top:8px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px);overscroll-behavior-y:none}
+button,nav button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-appearance:none}
+input,textarea{-webkit-appearance:none;appearance:none;font-size:16px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(136px + env(safe-area-inset-bottom));background:#1F7A45;color:#fff;padding:12px;border-radius:10px;font-weight:600;text-align:center;display:none;z-index:5}
+#toast.er{background:#B3261E}
+.fab{position:fixed;right:16px;bottom:calc(68px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border-radius:50%;background:transparent;border:2px solid var(--p);color:var(--p);font-size:34px;font-weight:400;line-height:1;z-index:4}
+
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
+#ov .card{width:100%;max-width:400px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="toast"></div><div id="ov"></div>
+<script>
+// ---------- Úložiště (v telefonu, bez serveru) ----------
+const KEY='elektro-studium-v1',DAY=864e5;
+let db={topics:[],logs:[],set:{cap:60,maxNew:3}};
+try{const s=localStorage.getItem(KEY);if(s)db=Object.assign(db,JSON.parse(s))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast('Uložení se nepovedlo: úložiště v telefonu je plné nebo zakázané.',1);return false}};
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(v,a,b)=>Math.min(Math.max(v,a),b),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+let tt;function toast(m,bad){const e=$('#toast');e.textContent=m;e.className=bad?'er':'';e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3500)}
+function ask(m,yes){const o=$('#ov');o.innerHTML=`<div class="card"><div>${esc(m)}</div><div class="row"><button class="o" id="no_">Zrušit</button><button id="yes_">Ano</button></div></div>`;o.style.display='flex';
+  $('#no_').onclick=()=>o.style.display='none';$('#yes_').onclick=()=>{o.style.display='none';yes()}}
+// ---------- FSRS-5 (výchozí parametry, cílová retence 0,9) ----------
+const W=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const F=19/81,R=(t,s)=>Math.pow(1+F*t/s,-0.5),ivl=s=>s/F*(Math.pow(0.9,-2)-1);
+const d0=g=>clamp(W[4]-Math.exp(W[5]*(g-1))+1,1,10);
+const newCard=()=>({state:0,due:Date.now(),s:0,d:0,last:null,reps:0,lapses:0});
+function next(c,g,now){
+  let s,d;
+  if(c.state===0){s=W[g-1];d=d0(g)}
+  else{
+    const r=R(Math.max(0,(now-c.last)/DAY),c.s);
+    d=clamp(W[7]*d0(4)+(1-W[7])*(c.d+(-W[6]*(g-3))*(10-c.d)/9),1,10);
+    s=g===1?Math.min(c.s,W[11]*Math.pow(c.d,-W[12])*(Math.pow(c.s+1,W[13])-1)*Math.exp(W[14]*(1-r)))
+      :c.s*(1+Math.exp(W[8])*(11-c.d)*Math.pow(c.s,-W[9])*(Math.exp(W[10]*(1-r))-1)*(g===2?W[15]:1)*(g===4?W[16]:1));
+  }
+  s=Math.max(s,0.01);
+  return{card:{state:2,s,d,last:now,reps:c.reps+1,lapses:c.lapses+(g===1&&c.state?1:0),due:now},days:clamp(Math.round(ivl(s)),1,36500)};
+}
+
+// ---------- Tempo: průměr času v kategorii (90 dní, max 30 min na položku) ----------
+function pace(cat,first){
+  const from=Date.now()-90*DAY,pick=l=>l.t>from&&l.first===first,cap=l=>Math.min(l.dur,1800);
+  for(const set of [db.logs.filter(l=>pick(l)&&l.cat===cat),db.logs.filter(pick)]){
+    if(set.length>=5){const a=set.map(cap),m=a.reduce((x,y)=>x+y)/a.length;
+      return{avg:m,sd:Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))}}
+  }return null;
+}
+function penalty(dur,p){ // 0 nebo 0,15–0,20
+  if(!p||p.avg<=0)return 0;const ratio=dur/p.avg;
+  if(ratio<1.5||(p.sd>0&&(dur-p.avg)/p.sd<1))return 0;
+  return .15+.05*clamp(ratio-1.5,0,1);
+}
+
+// ---------- Denní plán ----------
+function plan(){
+  const now=Date.now(),end=new Date();end.setHours(23,59,59,999);
+  const cap=db.set.cap*60,items=[];let used=0,deferred=0;
+  const due=db.topics.filter(t=>t.card.state&&t.card.due<=end.getTime())
+    .map(t=>({t,r:R(Math.max(0,(now-t.card.last)/DAY),t.card.s),est:(pace(t.cat,false)||{avg:90}).avg}))
+    .sort((a,b)=>a.r-b.r);
+  for(const x of due){if(used+x.est<=cap||!items.length){items.push({id:x.t.id,kind:'r',r:x.r});used+=x.est}else deferred++}
+  if(!deferred){
+    const day=new Date();day.setHours(0,0,0,0);
+    let slots=db.set.maxNew-db.logs.filter(l=>l.first&&l.t>=day.getTime()).length;
+    for(const t of db.topics.filter(t=>!t.card.state).sort((a,b)=>a.created-b.created)){
+      const est=(pace(t.cat,true)||{avg:300}).avg;
+      if(slots<=0||used+est>cap)break;items.push({id:t.id,kind:'n'});used+=est;slots--;
+    }
+  }
+  return{items,used,cap,deferred};
+}
+
+// ---------- Stav a stopky ----------
+let view='study',P=null,sess=null,cat='',banner='',acc=0,since=null;
+const tStart=()=>{acc=0;since=Date.now()},tPause=()=>{if(since){acc+=Date.now()-since;since=null}},tResume=()=>{if(sess&&!since)since=Date.now()};
+const tSec=()=>Math.round((acc+(since?Date.now()-since:0))/1000);
+document.addEventListener('visibilitychange',()=>document.hidden?tPause():tResume());
+setInterval(()=>{if(sess&&!sess.done&&sess.shown){const e=$('#tm');if(e)e.textContent='⏱ '+mmss(tSec())}},1000);
+
+function go(v){view=v;if(v==='study'&&!sess)P=plan();draw()}
+function startSess(){sess={i:0,shown:true,rev:false,done:0,sec:0,last:''};sess.rev=P.items[0].kind==='n';tStart();draw()}
+function rate(g){
+  const it=P.items[sess.i],t=db.topics.find(x=>x.id===it.id),first=!t.card.state,now=Date.now();
+  const dur=clamp(Math.max(1,Math.round((tPause(),acc/1000))),1,3600),n=next(t.card,g,now);
+  const pen=g>1?penalty(dur,pace(t.cat,first)):0;
+  let days=n.days;if(pen&&days>=2)days=Math.max(1,Math.round(days*(1-pen)));
+  n.card.due=now+days*DAY;t.card=n.card;
+  db.logs.push({tid:t.id,cat:t.cat,rating:g,dur,t:now,first});const ok=save();
+  sess.done++;sess.sec+=dur;
+  sess.last=`Další opakování ${days===1?'zítra':'za '+days+' dní'}${pen&&days<n.days?`, zkráceno o ${Math.round(pen*100)} % (téma ti trvalo déle než obvykle)`:''}.`;
+  if(!ok)sess.last='';sess.i++;if(sess.i>=P.items.length){sess.over=true;acc=0;since=null}else{sess.rev=P.items[sess.i].kind==='n';tStart()}
+  draw();
+}
+function end(){ask('Ukončit relaci? Už ohodnocená témata zůstanou uložená.',()=>{sess=null;tPause();go('study')})}
+function addTopic(){
+  const title=$('#ti').value.trim();if(!title)return toast('Doplň název tématu.',1);
+  db.topics.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:title.slice(0,200),cat:$('#ca').value.trim().slice(0,100),notes:$('#no').value.trim(),created:Date.now(),card:newCard()});
+  if(!save())return;$('#ti').value='';$('#no').value='';banner='Téma uloženo a zařazeno do opakování.';draw();
+}
+function delTopic(id){ask('Smazat téma včetně historie?',()=>{db.topics=db.topics.filter(t=>t.id!==id);db.logs=db.logs.filter(l=>l.tid!==id);if(save()){go(view);toast('Téma smazáno.')}else go(view)})}
+function saveSet(){
+  const c=parseInt($('#cp').value,10),m=parseInt($('#mn').value,10);
+  if(!(c>=1&&c<=1440)||!(m>=0&&m<=50))return toast('Kapacita 1–1440 min, nových témat 0–50.',1);
+  db.set={cap:c,maxNew:m};if(!save())return;banner='Nastavení uloženo.';draw();
+}
+function backup(){const e=$('#bk');e.value=JSON.stringify(db);e.select();
+  try{navigator.clipboard.writeText(e.value).then(()=>toast('Záloha zkopírována do schránky.'),()=>toast('Text označ a zkopíruj ručně.',1))}catch(x){toast('Text označ a zkopíruj ručně.',1)}}
+function restore(){try{const d=JSON.parse($('#bk').value);if(!Array.isArray(d.topics)||!Array.isArray(d.logs))throw 0;
+  ask('Přepsat současná data zálohou?',()=>{db=Object.assign({topics:[],logs:[],set:{cap:60,maxNew:3}},d);save();sess=null;go('study');toast('Záloha obnovena.')})}catch(e){toast('Vložený text není platná záloha.',1)}}
+
+// ---------- Vykreslení ----------
+const topicsCard=()=>`<h2 style="margin-top:6px">Témata (${db.topics.length})</h2><div class="card">${db.topics.length?db.topics.slice().reverse().map(t=>`<div class="it"><div><b>${esc(t.title)}</b><div class="mu">${esc(t.cat||'bez kategorie')} · ${t.card.state?'další '+new Date(t.card.due).toLocaleDateString('cs-CZ'):'nové'}</div></div><button class="l" onclick="delTopic('${t.id}')">Smazat</button></div>`).join(''):'<div class="mu">Zatím žádná témata.</div>'}</div>`;
+function draw(){
+  $('#nav').innerHTML=[['study','Studium'],['set','Nastavení']].map(([v,l])=>`<button class="${view===v?'on':''}" onclick="go('${v}')">${l}</button>`).join('');
+  const b=banner?`<div class="ban">${esc(banner)}</div>`:'';banner='';
+  const A=$('#app');
+  if(view==='add'){
+    const cats=[...new Set(db.topics.map(t=>t.cat).filter(Boolean))].sort();
+    A.innerHTML=`<h1>Nové téma</h1>${b}<div class="card"><label>Název tématu</label><input id="ti" maxlength="200" placeholder="Např. Neinvertující zesilovač">
+    <label>Kategorie</label><input id="ca" maxlength="100" value="${esc(cat)}" placeholder="Vyber níže nebo napiš novou" oninput="cat=this.value">
+    <div class="chips">${cats.map(c=>`<button class="chip ${c.toLowerCase()===cat.trim().toLowerCase()?'on':''}" onclick="cat=this.textContent;$('#ca').value=cat;draw()">${esc(c)}</button>`).join('')}</div>
+    <div class="fa">Podle kategorie se sleduje, jak dlouho ti témata trvají.</div>
+    <label>Poznámky a klíčové body (nepovinné)</label><textarea id="no" placeholder="Pojmy, vzorce, postup…"></textarea>
+    <div class="fa">Při opakování se zobrazí až po odkrytí.</div><button onclick="addTopic()">Uložit téma</button></div>`;
+  }else if(view==='set'){
+    A.innerHTML=`<h1>Nastavení</h1>${b}<div class="card"><label>Denní kapacita studia (minuty)</label><input id="cp" type="number" inputmode="numeric" value="${db.set.cap}">
+    <label>Nových témat denně (maximum)</label><input id="mn" type="number" inputmode="numeric" value="${db.set.maxNew}"><button onclick="saveSet()">Uložit nastavení</button></div>
+    <div class="card"><h2>Záloha dat</h2><div class="mu">Data se ukládají přímo v této aplikaci na tomto zařízení. Pro přenos na jiné zařízení použij zálohu.</div><textarea id="bk" style="min-height:90px" placeholder="Sem vlož zálohu pro obnovení"></textarea>
+    <div class="row"><button class="o" onclick="backup()">Vytvořit zálohu</button><button class="o" onclick="restore()">Obnovit z textu</button></div></div>`;
+  }else if(!sess){
+    const r=P.items.filter(i=>i.kind==='r').length,n=P.items.length-r;
+    A.innerHTML=`<h1>Dnešní plán</h1>${b}<div class="card">${P.items.length?`<h2>${r} opakování${n?` + ${n} ${n===1?'nové téma':'nových témat'}`:''}</h2>
+    <div class="mu">Odhad ${Math.max(1,Math.round(P.used/60))} min z ${Math.round(P.cap/60)} min denní kapacity.</div>${P.deferred?`<div class="mu" style="color:var(--p)">${P.deferred} dalších splatných opakování se nevešlo, zůstávají na příští dny.</div>`:''}
+    <button onclick="startSess()">Začít studium (${P.items.length})</button>`:`<h2>Dnes není nic k opakování</h2><div class="mu">Přidej nové téma nebo si odpočiň.</div>`}</div>${topicsCard()}<div style="height:80px"></div><button class="fab" onclick="go('add')" aria-label="Přidat téma">+</button>`;
+  }else if(sess.over){
+    A.innerHTML=`<h1>Hotovo</h1><div class="card"><h2>${sess.done} témat za ${mmss(sess.sec)}</h2><div class="mu">Průměrně ${mmss(Math.round(sess.sec/Math.max(1,sess.done)))} na téma. ${esc(sess.last)}</div><button onclick="sess=null;go('study')">Zpět na plán</button></div>`;
+  }else{
+    const it=P.items[sess.i],t=db.topics.find(x=>x.id===it.id);
+    A.innerHTML=`<div class="top"><span>Téma ${sess.i+1} / ${P.items.length}</span><span id="tm">⏱ ${mmss(tSec())}</span><button class="l" onclick="end()">Ukončit</button></div>
+    ${sess.i&&sess.last?`<div class="ban">${esc(sess.last)}</div>`:''}<div class="card"><div><span class="bd ${it.kind==='n'?'n':''}">${it.kind==='n'?'Nové téma':'Opakování · vybavení ~'+Math.round(it.r*100)+' %'}</span>${t.cat?`<span class="bd">${esc(t.cat)}</span>`:''}</div>
+    <h2 style="font-size:22px">${esc(t.title)}</h2>${sess.rev?`<div class="sum">${esc(t.notes)||'<span class="mu">K tématu nejsou žádné poznámky.</span>'}</div>`
+    :`<div class="mu">Zkus si nejdřív vybavit klíčové pojmy a vzorce, pak odkryj poznámky.</div><button onclick="sess.rev=true;draw()">Ukázat poznámky</button>`}</div>
+    ${sess.rev?`<div class="mu" style="text-align:center">Jak dobře sis to vybavil/a?</div><div class="row">${['Znovu','Těžké','Dobré','Snadné'].map((l,i)=>`<button class="r${i+1}" onclick="rate(${i+1})">${l}</button>`).join('')}</div>`:''}`;
+  }
+}
+// ---------- Samostatný režim bez závislosti na Claude ----------
+go('study');
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
