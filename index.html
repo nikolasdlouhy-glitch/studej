@@ -1,7 +1,13 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0D0D0D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elektro Studium"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>Elektro Studium</title>
 <style>
-:root{--bg:#0d0d0d;--card:#1a1a1a;--bd:#303030;--p:#f5b5c5;--soft:#2a1d22;--tx:#f2f2f2;--mu:#b8b8b8;--dg:#e5738a;color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,sans-serif}body{padding:env(safe-area-inset-top) 0 calc(12px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;overscroll-behavior-y:none}main{padding:16px 16px 28px;max-width:680px;margin:auto;display:grid;gap:14px;touch-action:pan-y;will-change:transform}h1{font-size:25px;margin:0}h2{font-size:19px;margin:0}h3{font-size:16px;margin:0}.mu{color:var(--mu);font-size:14px;line-height:1.45}.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;display:grid;gap:11px}input,textarea,select{width:100%;background:#121212;color:var(--tx);border:1px solid var(--bd);border-radius:11px;padding:12px;font:inherit}textarea{min-height:110px}label{font-size:13px;font-weight:650;color:var(--mu)}button{font:inherit;border:0;border-radius:12px;padding:13px 15px;font-weight:700;cursor:pointer;background:var(--p);color:#171114;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button.o{background:transparent;border:1px solid var(--p);color:var(--p)}button.d{background:transparent;border:1px solid var(--dg);color:var(--dg)}button.l{background:none;color:var(--dg);padding:5px 8px}button:disabled{opacity:.45}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#121212;border:1px solid var(--bd);border-radius:13px;padding:13px}.metric strong{display:block;font-size:24px;color:var(--p)}.metric span{font-size:12px;color:var(--mu)}#shell{width:100%;min-height:100vh;transform:translate3d(0,0,0);will-change:transform;touch-action:pan-y}nav{position:relative;z-index:20;display:flex;background:#0d0d0d;border-bottom:1px solid var(--bd);padding:22px 4px 8px;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;filter:none;opacity:1;contain:layout style}nav button{flex:1;min-width:0;background:none;color:#aaa;border-radius:9px;font-size:13px;padding:10px 2px;filter:none;opacity:1;text-shadow:none;-webkit-transform:none;transform:none}nav button.on{color:var(--p);background:var(--soft)}.chip{background:#111;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:6px 11px;font-size:13px}.bd{display:inline-block;font-size:12px;padding:4px 9px;border-radius:99px;background:var(--bd);color:var(--mu)}.bd.p{background:var(--soft);color:var(--p)}.top{display:flex;position:relative;transform:none;backdrop-filter:none;-webkit-backdrop-filter:none;align-items:center;justify-content:space-between;gap:12px;font-weight:650;color:var(--tx);filter:none;opacity:1}.top span,.top button{filter:none;opacity:1}.top .l{color:var(--p);font-size:14px}.sum{white-space:pre-wrap;line-height:1.55}.ban{background:#12261a;color:#83e5a9;border:1px solid #1f5b38;padding:12px;border-radius:11px;font-size:14px}.fab{position:static;background:none;color:var(--p);padding:0 4px;font-size:16px;font-weight:700;border-radius:0;border:0;width:auto;height:auto;line-height:1}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--bd);padding-top:10px}.choice{background:#111;color:var(--tx);border:1px solid var(--bd);text-align:left}.choice.correct{border-color:#59c58a;background:#10251a}.choice.wrong{border-color:var(--dg);background:#2b151b}.progress{height:8px;background:#333;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--p)}.flash{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:650;line-height:1.4;padding:24px;border:1px solid var(--bd);border-radius:16px;background:#171717}.mutedline{border-top:1px solid var(--bd);padding-top:10px}#toast{position:fixed;z-index:40;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));display:none;background:#1f7a45;color:white;padding:12px;border-radius:11px;text-align:center;font-weight:650}#toast.er{background:#b3261e}#ov{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:22px}#ov .card{width:100%;max-width:410px}.hidden{display:none!important}@media(min-width:700px){nav{position:relative;left:auto;right:auto;transform:none;width:100%;max-width:680px;margin:0 auto;border:1px solid var(--bd);border-top:0;border-radius:0 0 14px 14px}}
+:root{--bg:#0d0d0d;--card:#1a1a1a;--bd:#303030;--p:#f5b5c5;--soft:#2a1d22;--tx:#f2f2f2;--mu:#b8b8b8;--dg:#e5738a;color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,sans-serif}body{padding:env(safe-area-inset-top) 0 calc(12px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;overscroll-behavior-y:none}main{padding:16px 16px 28px;max-width:680px;margin:auto;display:grid;gap:14px;touch-action:pan-y;will-change:auto}h1{font-size:25px;margin:0}h2{font-size:19px;margin:0}h3{font-size:16px;margin:0}.mu{color:var(--mu);font-size:14px;line-height:1.45}.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;display:grid;gap:11px}input,textarea,select{width:100%;background:#121212;color:var(--tx);border:1px solid var(--bd);border-radius:11px;padding:12px;font:inherit}textarea{min-height:110px}label{font-size:13px;font-weight:650;color:var(--mu)}button{font:inherit;border:0;border-radius:12px;padding:13px 15px;font-weight:700;cursor:pointer;background:var(--p);color:#171114;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button.o{background:transparent;border:1px solid var(--p);color:var(--p)}button.d{background:transparent;border:1px solid var(--dg);color:var(--dg)}button.l{background:none;color:var(--dg);padding:5px 8px}button:disabled{opacity:.45}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#121212;border:1px solid var(--bd);border-radius:13px;padding:13px}.metric strong{display:block;font-size:24px;color:var(--p)}.metric span{font-size:12px;color:var(--mu)}#shell{width:100%;min-height:100vh;transform:none;will-change:auto;touch-action:pan-y}
+#swipeViewport{width:100%;position:relative;overflow-x:clip;overflow-y:visible;touch-action:pan-y;overscroll-behavior-x:contain}
+#swipeRail{display:flex;width:300%;min-height:100vh;transform:translate3d(-33.333333%,0,0);will-change:transform}
+.swipePage{flex:0 0 33.333333%;width:33.333333%;min-width:0;min-height:100vh;background:var(--bg);overflow:visible}
+.swipePage.ghost{pointer-events:none;user-select:none;-webkit-user-select:none}
+.swipePage.ghost *{pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important}
+.swipePage .snapshot{width:100%;min-height:100vh;background:var(--bg)}nav{position:relative;z-index:20;display:flex;background:#0d0d0d;border-bottom:1px solid var(--bd);padding:22px 4px 8px;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;filter:none;opacity:1;contain:layout style}nav button{flex:1;min-width:0;background:none;color:#aaa;border-radius:9px;font-size:13px;padding:10px 2px;filter:none;opacity:1;text-shadow:none;-webkit-transform:none;transform:none}nav button.on{color:var(--p);background:var(--soft)}.chip{background:#111;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:6px 11px;font-size:13px}.bd{display:inline-block;font-size:12px;padding:4px 9px;border-radius:99px;background:var(--bd);color:var(--mu)}.bd.p{background:var(--soft);color:var(--p)}.top{display:flex;position:relative;transform:none;backdrop-filter:none;-webkit-backdrop-filter:none;align-items:center;justify-content:space-between;gap:12px;font-weight:650;color:var(--tx);filter:none;opacity:1}.top span,.top button{filter:none;opacity:1}.top .l{color:var(--p);font-size:14px}.sum{white-space:pre-wrap;line-height:1.55}.ban{background:#12261a;color:#83e5a9;border:1px solid #1f5b38;padding:12px;border-radius:11px;font-size:14px}.fab{position:static;background:none;color:var(--p);padding:0 4px;font-size:16px;font-weight:700;border-radius:0;border:0;width:auto;height:auto;line-height:1}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--bd);padding-top:10px}.choice{background:#111;color:var(--tx);border:1px solid var(--bd);text-align:left}.choice.correct{border-color:#59c58a;background:#10251a}.choice.wrong{border-color:var(--dg);background:#2b151b}.progress{height:8px;background:#333;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--p)}.flash{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:650;line-height:1.4;padding:24px;border:1px solid var(--bd);border-radius:16px;background:#171717}.mutedline{border-top:1px solid var(--bd);padding-top:10px}#toast{position:fixed;z-index:40;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));display:none;background:#1f7a45;color:white;padding:12px;border-radius:11px;text-align:center;font-weight:650}#toast.er{background:#b3261e}#ov{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:22px}#ov .card{width:100%;max-width:410px}.hidden{display:none!important}@media(min-width:700px){nav{position:relative;left:auto;right:auto;transform:none;width:100%;max-width:680px;margin:0 auto;border:1px solid var(--bd);border-top:0;border-radius:0 0 14px 14px}}
 </style></head><body><div id="shell"><nav id="nav"></nav><main id="app"></main></div><div id="toast"></div><div id="ov"></div>
 <script>
 const KEY='elektro-studium-v1',DAY=864e5,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),clamp=(v,a,b)=>Math.min(Math.max(v,a),b),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -16,6 +22,7 @@ let view='study',P=null,sess=null,acc=0,since=null,cat='',flashIndex=0,flashBack
 const tStart=()=>{acc=0;since=Date.now()},tPause=()=>{if(since){acc+=Date.now()-since;since=null}},tSec=()=>Math.round((acc+(since?Date.now()-since:0))/1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)tPause();else if(sess&&!sess.over&&!since)since=Date.now()});setInterval(()=>{let e=$('#tm');if(sess&&!sess.over&&e)e.textContent=mmss(tSec())},1000);
 function go(v){view=v;if(v==='study'&&!sess)P=plan();draw()}function startSess(){sess={i:0,rev:P.items[0].kind==='n',done:0,sec:0,last:''};tStart();draw()}function rate(g){let it=P.items[sess.i],t=db.topics.find(x=>x.id===it.id),first=!t.card.state,now=Date.now(),dur=clamp(Math.max(1,Math.round((tPause(),acc/1000))),1,3600),n=next(t.card,g,now),pen=g>1?penalty(dur,pace(t.cat,first)):0,days=n.days;if(pen&&days>=2)days=Math.max(1,Math.round(days*(1-pen)));n.card.due=now+days*DAY;t.card=n.card;db.logs.push({tid:t.id,cat:t.cat,rating:g,dur,t:now,first});save();sess.done++;sess.sec+=dur;sess.last=`Další opakování ${days===1?'zítra':'za '+days+' dní'}.`;sess.i++;if(sess.i>=P.items.length){sess.over=true;acc=0;since=null}else{sess.rev=P.items[sess.i].kind==='n';tStart()}draw()}function end(){ask('Ukončit procvičování? Již ohodnocená témata zůstanou uložená.',()=>{tPause();sess=null;go('study')})}
 function addTopic(){let title=$('#ti').value.trim();if(!title)return toast('Doplň název tématu.',1);db.topics.push({id:crypto.randomUUID?.()||String(Date.now()),title,cat:$('#ca').value.trim(),notes:$('#no').value.trim(),created:Date.now(),card:newCard()});save();cat='';banner='Téma uloženo.';go('study')}
+let swipeDeckReady=false,swipeRefreshing=false;
 let banner='';function delTopic(id){ask('Smazat téma včetně historie?',()=>{db.topics=db.topics.filter(t=>t.id!==id);db.logs=db.logs.filter(l=>l.tid!==id);save();draw()})}function saveSet(){let c=+$('#cp').value,m=+$('#mn').value;if(!(c>=1&&c<=1440)||!(m>=0&&m<=50))return toast('Kapacita 1–1440 minut, nových témat 0–50.',1);db.set={cap:c,maxNew:m};save();toast('Nastavení uloženo.');draw()}
 function addFlash(){let q=$('#fq').value.trim(),a=$('#fa').value.trim();if(!q||!a)return toast('Vyplň otázku i odpověď.',1);db.flashcards.push({id:String(Date.now()),q,a,known:0,seen:0});save();toast('Kartička přidána.');draw()}
 function stats(){let total=db.logs.length,good=db.logs.filter(x=>x.rating>=3).length,sec=db.logs.reduce((a,x)=>a+(x.dur||0),0),mastered=db.topics.filter(t=>t.card.reps>=3).length,inProgress=db.topics.filter(t=>t.card.reps>0&&t.card.reps<3).length,started=db.topics.filter(t=>t.card.reps>0).length;return{total,good,sec,mastered,inProgress,started}}
@@ -29,15 +36,109 @@ else if(view==='study'&&sess){let it=P.items[sess.i],t=db.topics.find(x=>x.id===
 else if(view==='cards'){let c=db.flashcards;if(!c.length)A.innerHTML=`<h1>Kartičky</h1><div class="card"><div class="mu">Vytvářej si vlastní kartičky s otázkou a odpovědí.</div><label>Otázka / přední strana</label><input id="fq" placeholder="Co je Ohmův zákon?"><label>Odpověď / zadní strana</label><textarea id="fa" placeholder="U = R · I"></textarea><button onclick="addFlash()">Přidat kartičku</button></div>`;else{flashIndex=clamp(flashIndex,0,c.length-1);let f=c[flashIndex];A.innerHTML=`<h1>Kartičky</h1><div class="mu">${flashIndex+1} z ${c.length} · Klepnutím otočíš kartičku</div><div class="flash" onclick="flashBack=!flashBack;draw()">${esc(flashBack?f.a:f.q)}</div><button class="o" onclick="flashBack=!flashBack;draw()">${flashBack?'Zobrazit otázku':'Ukázat odpověď'}</button><div class="row"><button class="o" onclick="flashIndex=(flashIndex+c.length-1)%c.length;flashBack=false;draw()">Předchozí</button><button onclick="flashIndex=(flashIndex+1)%c.length;flashBack=false;draw()">Další</button></div><div class="row"><button class="o" onclick="f.seen++;f.known++;save();flashIndex=(flashIndex+1)%c.length;flashBack=false;draw()">Umím</button><button class="d" onclick="f.seen++;save();flashIndex=(flashIndex+1)%c.length;flashBack=false;draw()">Ještě procvičit</button></div><div class="mutedline mu">${c.length} kartiček celkem</div><button class="o" onclick="view='cardadd';draw()">＋ Přidat kartičku</button>`}}
 else if(view==='cardadd')A.innerHTML=`<h1>Nová kartička</h1><div class="card"><label>Otázka</label><input id="fq"><label>Odpověď</label><textarea id="fa"></textarea><button onclick="addFlash();view='cards';draw()">Uložit kartičku</button></div>`;
 else if(view==='stats'){let s=stats(),pct=s.total?Math.round(s.good/s.total*100):0,now=new Date(),days=Array.from({length:28},(_,i)=>{let d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-(27-i));let count=db.logs.filter(l=>new Date(l.t).toDateString()===d.toDateString()).length;return {d,count}}),max=Math.max(1,...days.map(x=>x.count));A.innerHTML=`<h1>Statistiky a pokrok</h1><div class="grid2"><div class="metric"><strong>${s.total}</strong><span>Opakování</span></div><div class="metric"><strong>${mmss(s.sec)}</strong><span>Čas procvičování</span></div><div class="metric"><strong>${s.inProgress}</strong><span>Rozpracovaná témata</span></div><div class="metric"><strong>${s.mastered}</strong><span>Zvládnutá témata</span></div><div class="metric"><strong>${pct}%</strong><span>Úspěšnost opakování</span></div><div class="metric"><strong>${s.started}/${db.topics.length}</strong><span>Začatá témata celkem</span></div></div><div class="card"><h2>Pokrok v tématech</h2><div class="progress"><i style="width:${db.topics.length?s.mastered/db.topics.length*100:0}%"></i></div><div class="mu">Rozpracované = alespoň jedno procvičení, zvládnuté = alespoň tři procvičení. Nová témata se nezapočítávají mezi rozpracovaná.</div><div class="item"><span>Rozpracovaná</span><b>${s.inProgress}</b></div><div class="item"><span>Zvládnutá</span><b>${s.mastered}</b></div></div><div class="card"><h2>Kalendář učení · posledních 28 dní</h2><div class="mu">Číslo v políčku ukazuje počet procvičení v daný den.</div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">${days.map(x=>`<div title="${x.d.toLocaleDateString('cs-CZ')}: ${x.count} opakování" style="min-width:0;aspect-ratio:1;border-radius:7px;background:${x.count?'rgba(245,181,197,'+(0.22+0.68*x.count/max)+')':'#252525'};border:1px solid #444;display:flex;align-items:center;justify-content:center;color:${x.count?'#21151a':'#aaa'};font-size:11px">${x.d.getDate()}</div>`).join('')}</div><div class="mu">${days.filter(x=>x.count>0).length} aktivních dní z 28</div></div>`}
-drawNavOnly();}
+drawNavOnly();if(swipeDeckReady&&!swipeRefreshing)refreshSwipeNeighbors();}
 function drawNavOnly(){let nav=[['study','Studium'],['cards','Kartičky'],['stats','Statistiky'],['set','Nastavení']];$('#nav').innerHTML=nav.map(([v,l])=>`<button class="${view===v?'on':''}" onclick="if(sess&&view==='study')end();else go('${v}')">${l}</button>`).join('')}
-// Plynulé přejetí mezi sekcemi: obsah sleduje prst a po dokončení přejde na další panel.
-let swipeX=null,swipeY=0,swipeDx=0,swipeActive=false,suppressSwipeClick=false;const tabs=['study','cards','stats','set'],shell=$('#shell');
-shell.addEventListener('touchstart',e=>{if(e.touches.length!==1||(sess&&!sess.over)){swipeX=null;return;}const target=e.target;if(target.closest('input,textarea,select,[contenteditable="true"]')||(target.closest('button')&&!target.closest('#nav'))){swipeX=null;return;}swipeX=e.touches[0].clientX;swipeY=e.touches[0].clientY;swipeDx=0;swipeActive=false;shell.style.transition='none';},{passive:true});
-shell.addEventListener('touchmove',e=>{if(swipeX===null||e.touches.length!==1)return;const dx=e.touches[0].clientX-swipeX,dy=e.touches[0].clientY-swipeY;if(!swipeActive&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.12)swipeActive=true;if(!swipeActive)return;swipeDx=dx;if(e.cancelable)e.preventDefault();const idx=tabs.indexOf(view),atEdge=(idx===0&&dx>0)||(idx===tabs.length-1&&dx<0);shell.style.transform=`translate3d(${atEdge?dx*.28:dx}px,0,0)`;},{passive:false});
-function finishSwipe(commit,dx){const direction=dx<0?1:-1,idx=tabs.indexOf(view),next=clamp(idx+direction,0,tabs.length-1),width=window.innerWidth;if(commit&&next!==idx){suppressSwipeClick=true;shell.style.transition='transform 180ms cubic-bezier(.2,.7,.2,1)';shell.style.transform=`translate3d(${-direction*width}px,0,0)`;setTimeout(()=>{go(tabs[next]);shell.style.transition='none';shell.style.transform=`translate3d(${direction*width}px,0,0)`;void shell.offsetWidth;requestAnimationFrame(()=>{shell.style.transition='transform 220ms cubic-bezier(.2,.7,.2,1)';shell.style.transform='translate3d(0,0,0)';});setTimeout(()=>{suppressSwipeClick=false;},450);},180);}else{shell.style.transition='transform 180ms cubic-bezier(.2,.7,.2,1)';shell.style.transform='translate3d(0,0,0)';}}
-shell.addEventListener('touchend',e=>{if(swipeX===null)return;const dx=swipeDx,commit=swipeActive&&Math.abs(dx)>Math.min(70,window.innerWidth*.15);swipeX=null;swipeActive=false;swipeDx=0;finishSwipe(commit,dx);},{passive:true});
-shell.addEventListener('touchcancel',()=>{swipeX=null;swipeActive=false;swipeDx=0;shell.style.transition='transform 180ms ease';shell.style.transform='translate3d(0,0,0)';},{passive:true});
-shell.addEventListener('click',e=>{if(suppressSwipeClick){e.preventDefault();e.stopImmediatePropagation();}},true);
+// Skutečný třípanelový swipe: předchozí, aktuální a následující obrazovka.
+const tabs=['study','cards','stats','set'];
+let swipeStart=null,swipeLastX=0,swipeLastT=0,swipeDx=0,swipeDy=0,swipeActive=false,swipeVelocity=0,swipeSuppressClick=false,swipeAnimating=false;
+const liveShell=document.getElementById('shell');
+const swipeViewport=document.createElement('div');swipeViewport.id='swipeViewport';
+const swipeRail=document.createElement('div');swipeRail.id='swipeRail';
+const pagePrev=document.createElement('section');pagePrev.className='swipePage ghost';pagePrev.setAttribute('aria-hidden','true');
+const pageCurrent=document.createElement('section');pageCurrent.className='swipePage current';
+const pageNext=document.createElement('section');pageNext.className='swipePage ghost';pageNext.setAttribute('aria-hidden','true');
+const pageParent=liveShell.parentNode;pageParent.insertBefore(swipeViewport,liveShell);swipeViewport.appendChild(swipeRail);swipeRail.append(pagePrev,pageCurrent,pageNext);pageCurrent.appendChild(liveShell);swipeDeckReady=true;
+
+function makeSnapshot(targetView){
+  if(!targetView)return '';
+  const savedView=view,savedPlan=P,savedBanner=banner;
+  const host=document.createElement('div');
+  host.style.cssText=`position:fixed;left:-200vw;top:0;width:${Math.max(320,window.innerWidth)}px;min-height:100vh;visibility:hidden;pointer-events:none;z-index:-1;overflow:hidden;background:var(--bg)`;
+  host.innerHTML='<div id="shell"><nav id="nav"></nav><main id="app"></main></div>';
+  document.body.insertBefore(host,document.body.firstChild);
+  try{
+    view=targetView;
+    draw();
+    const html=host.querySelector('#shell').innerHTML;
+    const holder=document.createElement('div');holder.innerHTML=html;
+    holder.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    holder.querySelectorAll('[onclick]').forEach(el=>el.removeAttribute('onclick'));
+    holder.querySelectorAll('input,textarea,select,button,[contenteditable="true"]').forEach(el=>{el.setAttribute('tabindex','-1');el.setAttribute('aria-hidden','true')});
+    return holder.innerHTML;
+  } finally {
+    host.remove();view=savedView;P=savedPlan;banner=savedBanner;
+  }
+}
+function refreshSwipeNeighbors(){
+  if(!swipeDeckReady||swipeRefreshing)return;
+  swipeRefreshing=true;
+  try{
+    const idx=tabs.indexOf(view);
+    pagePrev.innerHTML=idx>0?`<div class="snapshot">${makeSnapshot(tabs[idx-1])}</div>`:'';
+    pageNext.innerHTML=idx>=0&&idx<tabs.length-1?`<div class="snapshot">${makeSnapshot(tabs[idx+1])}</div>`:'';
+  }finally{swipeRefreshing=false;}
+}
+function centerRail(noTransition=true){
+  if(noTransition)swipeRail.style.transition='none';
+  swipeRail.style.transform='translate3d(-33.333333%,0,0)';
+  if(noTransition){void swipeRail.offsetWidth;swipeRail.style.transition='';}
+}
+function resetSwipe(){swipeStart=null;swipeActive=false;swipeDx=0;swipeDy=0;swipeVelocity=0;}
+function settleSwipe(targetIndex,dx){
+  const currentIndex=tabs.indexOf(view),hasTarget=targetIndex>=0&&targetIndex<tabs.length;
+  const targetPos=hasTarget?(dx<0?'-66.666667%':'0%'):'-33.333333%';
+  swipeAnimating=true;
+  swipeRail.style.transition='transform 270ms cubic-bezier(.22,.72,.18,1)';
+  swipeRail.style.transform=`translate3d(${targetPos},0,0)`;
+  const finish=()=>{
+    swipeRail.removeEventListener('transitionend',onEnd);
+    if(hasTarget&&targetIndex!==currentIndex){
+      view=tabs[targetIndex];if(view==='study'&&!sess)P=plan();draw();
+    }
+    centerRail(true);swipeAnimating=false;
+  };
+  const onEnd=e=>{if(e.target===swipeRail&&e.propertyName==='transform')finish()};
+  swipeRail.addEventListener('transitionend',onEnd);
+  setTimeout(()=>{if(swipeAnimating)finish()},340);
+}
+swipeViewport.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1||swipeAnimating||(sess&&!sess.over)||!tabs.includes(view)){resetSwipe();return;}
+  const target=e.target;
+  if(target.closest('input,textarea,select,[contenteditable="true"]')){resetSwipe();return;}
+  const t=e.touches[0],now=performance.now();
+  swipeStart={x:t.clientX,y:t.clientY,time:now};swipeLastX=t.clientX;swipeLastT=now;swipeDx=0;swipeDy=0;swipeActive=false;swipeVelocity=0;
+  swipeRail.style.transition='none';
+},{passive:true});
+swipeViewport.addEventListener('touchmove',e=>{
+  if(!swipeStart||e.touches.length!==1||swipeAnimating)return;
+  const t=e.touches[0],now=performance.now(),dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;
+  if(!swipeActive){
+    if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)*1.12){resetSwipe();return;}
+    if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.12)swipeActive=true;
+  }
+  if(!swipeActive)return;
+  const idx=tabs.indexOf(view),atLeftEnd=idx===0&&dx>0,atRightEnd=idx===tabs.length-1&&dx<0;
+  const applied=(atLeftEnd||atRightEnd)?dx*.22:dx;
+  swipeDx=dx;swipeDy=dy;swipeVelocity=(t.clientX-swipeLastX)/Math.max(1,now-swipeLastT);swipeLastX=t.clientX;swipeLastT=now;
+  swipeRail.style.transform=`translate3d(calc(-33.333333% + ${applied}px),0,0)`;
+  if(e.cancelable)e.preventDefault();
+},{passive:false});
+function endSwipe(cancelled=false){
+  if(!swipeStart)return;
+  const dx=swipeDx,active=swipeActive,idx=tabs.indexOf(view),width=swipeViewport.clientWidth||window.innerWidth;
+  const velocity=swipeVelocity;
+  resetSwipe();
+  if(!active||cancelled){settleSwipe(-1,0);return;}
+  const dir=dx<0?1:-1,target=idx+dir;
+  const distanceCommit=Math.abs(dx)>=Math.max(64,width*.19);
+  const flickCommit=Math.abs(velocity)>=.42&&Math.abs(dx)>=28;
+  const commit=(distanceCommit||flickCommit)&&target>=0&&target<tabs.length;
+  swipeSuppressClick=true;setTimeout(()=>{swipeSuppressClick=false},500);
+  settleSwipe(commit?target:-1,dx);
+}
+swipeViewport.addEventListener('touchend',()=>endSwipe(false),{passive:true});
+swipeViewport.addEventListener('touchcancel',()=>endSwipe(true),{passive:true});
+swipeViewport.addEventListener('click',e=>{if(swipeSuppressClick){e.preventDefault();e.stopImmediatePropagation();}},true);
+window.addEventListener('resize',()=>{if(!swipeAnimating)refreshSwipeNeighbors()});
 P=plan();draw();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
