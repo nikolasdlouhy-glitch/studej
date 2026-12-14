@@ -1,14 +1,11 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0D0D0D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elektro Studium"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><title>Elektro Studium</title>
 <style>
-:root{--bg:#0d0d0d;--card:#1a1a1a;--bd:#303030;--p:#f5b5c5;--soft:#2a1d22;--tx:#f2f2f2;--mu:#b8b8b8;--dg:#e5738a;color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,sans-serif}body{padding:env(safe-area-inset-top) 0 calc(12px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%;overscroll-behavior-y:none}main{padding:16px 16px 28px;max-width:680px;margin:auto;display:grid;gap:14px;touch-action:pan-y;will-change:auto}h1{font-size:25px;margin:0}h2{font-size:19px;margin:0}h3{font-size:16px;margin:0}.mu{color:var(--mu);font-size:14px;line-height:1.45}.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;display:grid;gap:11px}input,textarea,select{width:100%;background:#121212;color:var(--tx);border:1px solid var(--bd);border-radius:11px;padding:12px;font:inherit}textarea{min-height:110px}label{font-size:13px;font-weight:650;color:var(--mu)}button{font:inherit;border:0;border-radius:12px;padding:13px 15px;font-weight:700;cursor:pointer;background:var(--p);color:#171114;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button.o{background:transparent;border:1px solid var(--p);color:var(--p)}button.d{background:transparent;border:1px solid var(--dg);color:var(--dg)}button.l{background:none;color:var(--dg);padding:5px 8px}button:disabled{opacity:.45}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#121212;border:1px solid var(--bd);border-radius:13px;padding:13px}.metric strong{display:block;font-size:24px;color:var(--p)}.metric span{font-size:12px;color:var(--mu)}#shell{width:100%;min-height:100vh;transform:none;will-change:auto;touch-action:pan-y}
-#swipeViewport{width:100%;position:relative;overflow-x:clip;overflow-y:visible;touch-action:pan-y;overscroll-behavior-x:contain}
-#swipeRail{display:flex;width:300%;min-height:100vh;transform:translate3d(-33.333333%,0,0);will-change:transform;backface-visibility:hidden}
-.swipePage{flex:0 0 33.333333%;width:33.333333%;min-width:0;min-height:100vh;background:var(--bg);overflow:visible}
-.swipePage.ghost{pointer-events:none;user-select:none;-webkit-user-select:none}
-.swipePage.ghost *{pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important}
-.swipePage .snapshot{width:100%;min-height:100vh;background:var(--bg)}nav{position:relative;z-index:30;display:flex;background:#0d0d0d;border-bottom:1px solid var(--bd);padding:22px 4px 8px;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;filter:none;opacity:1;contain:layout style;isolation:isolate}nav button{position:relative;z-index:2;flex:1;min-width:0;background:transparent;color:#aaa;border-radius:9px;font-size:13px;padding:10px 2px;filter:none;opacity:1;text-shadow:none;-webkit-transform:none;transform:none;transition:color 160ms ease}nav button.on{color:var(--p);background:transparent}#navBubble{position:absolute;z-index:1;left:4px;top:22px;bottom:8px;width:calc((100% - 8px)/4);border-radius:11px;background:rgba(245,181,197,.20);border:1px solid rgba(245,181,197,.32);transform:translateX(0);transition:transform 420ms cubic-bezier(.22,.75,.2,1);pointer-events:none;will-change:transform}.chip{background:#111;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:6px 11px;font-size:13px}.bd{display:inline-block;font-size:12px;padding:4px 9px;border-radius:99px;background:var(--bd);color:var(--mu)}.bd.p{background:var(--soft);color:var(--p)}.top{display:flex;position:relative;transform:none;backdrop-filter:none;-webkit-backdrop-filter:none;align-items:center;justify-content:space-between;gap:12px;font-weight:650;color:var(--tx);filter:none;opacity:1}.top span,.top button{filter:none;opacity:1}.top .l{color:var(--p);font-size:14px}.sum{white-space:pre-wrap;line-height:1.55}.ban{background:#12261a;color:#83e5a9;border:1px solid #1f5b38;padding:12px;border-radius:11px;font-size:14px}.fab{position:static;background:none;color:var(--p);padding:0 4px;font-size:16px;font-weight:700;border-radius:0;border:0;width:auto;height:auto;line-height:1}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--bd);padding-top:10px}.choice{background:#111;color:var(--tx);border:1px solid var(--bd);text-align:left}.choice.correct{border-color:#59c58a;background:#10251a}.choice.wrong{border-color:var(--dg);background:#2b151b}.progress{height:8px;background:#333;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--p)}.flash{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:650;line-height:1.4;padding:24px;border:1px solid var(--bd);border-radius:16px;background:#171717}.mutedline{border-top:1px solid var(--bd);padding-top:10px}#toast{position:fixed;z-index:40;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));display:none;background:#1f7a45;color:white;padding:12px;border-radius:11px;text-align:center;font-weight:650}#toast.er{background:#b3261e}#ov{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:22px}#ov .card{width:100%;max-width:410px}.hidden{display:none!important}@media(min-width:700px){nav{position:relative;left:auto;right:auto;transform:none;width:100%;max-width:680px;margin:0 auto;border:1px solid var(--bd);border-top:0;border-radius:0 0 14px 14px}}
-</style></head><body><div id="shell"><nav id="nav"></nav><main id="app"></main></div><div id="toast"></div><div id="ov"></div>
+:root{--bg:#0d0d0d;--card:#1a1a1a;--bd:#303030;--p:#f5b5c5;--soft:#2a1d22;--tx:#f2f2f2;--mu:#b8b8b8;--dg:#e5738a;color-scheme:dark}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font:16px system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}main{padding:16px 16px calc(28px + env(safe-area-inset-bottom));max-width:680px;margin:auto;display:grid;gap:14px}h1{font-size:25px;margin:0}h2{font-size:19px;margin:0}h3{font-size:16px;margin:0}.mu{color:var(--mu);font-size:14px;line-height:1.45}.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;display:grid;gap:11px}input,textarea,select{width:100%;background:#121212;color:var(--tx);border:1px solid var(--bd);border-radius:11px;padding:12px;font:inherit}textarea{min-height:110px}label{font-size:13px;font-weight:650;color:var(--mu)}button{font:inherit;border:0;border-radius:12px;padding:13px 15px;font-weight:700;cursor:pointer;background:var(--p);color:#171114;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button.o{background:transparent;border:1px solid var(--p);color:var(--p)}button.d{background:transparent;border:1px solid var(--dg);color:var(--dg)}button.l{background:none;color:var(--dg);padding:5px 8px}button:disabled{opacity:.45}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#121212;border:1px solid var(--bd);border-radius:13px;padding:13px}.metric strong{display:block;font-size:24px;color:var(--p)}.metric span{font-size:12px;color:var(--mu)}#root{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);background:var(--bg)}
+#pager{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:pan-y}
+#rail{display:flex;width:400%;height:100%;will-change:transform;backface-visibility:hidden;transform:translate3d(0,0,0)}
+.page{flex:0 0 25%;width:25%;min-width:0;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;background:var(--bg)}nav{position:relative;z-index:30;flex:none;display:flex;background:#0d0d0d;border-bottom:1px solid var(--bd);padding:22px 4px 8px;isolation:isolate}nav button{position:relative;z-index:2;flex:1;min-width:0;background:transparent;color:#aaa;border-radius:9px;font-size:13px;padding:10px 2px}#navBubble{position:absolute;z-index:1;left:4px;top:22px;bottom:8px;width:calc((100% - 8px)/4);border-radius:11px;background:rgba(245,181,197,.20);border:1px solid rgba(245,181,197,.32);pointer-events:none;will-change:transform}#navHi{position:absolute;z-index:3;left:0;right:0;top:0;bottom:0;display:flex;padding:22px 4px 8px;pointer-events:none;color:var(--p);will-change:clip-path}#navHi span{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:10px 2px;font-size:13px;font-weight:700}.chip{background:#111;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:6px 11px;font-size:13px}.bd{display:inline-block;font-size:12px;padding:4px 9px;border-radius:99px;background:var(--bd);color:var(--mu)}.bd.p{background:var(--soft);color:var(--p)}.top{display:flex;position:relative;transform:none;backdrop-filter:none;-webkit-backdrop-filter:none;align-items:center;justify-content:space-between;gap:12px;font-weight:650;color:var(--tx);filter:none;opacity:1}.top span,.top button{filter:none;opacity:1}.top .l{color:var(--p);font-size:14px}.sum{white-space:pre-wrap;line-height:1.55}.ban{background:#12261a;color:#83e5a9;border:1px solid #1f5b38;padding:12px;border-radius:11px;font-size:14px}.fab{position:static;background:none;color:var(--p);padding:0 4px;font-size:16px;font-weight:700;border-radius:0;border:0;width:auto;height:auto;line-height:1}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--bd);padding-top:10px}.choice{background:#111;color:var(--tx);border:1px solid var(--bd);text-align:left}.choice.correct{border-color:#59c58a;background:#10251a}.choice.wrong{border-color:var(--dg);background:#2b151b}.progress{height:8px;background:#333;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--p)}.flash{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;font-weight:650;line-height:1.4;padding:24px;border:1px solid var(--bd);border-radius:16px;background:#171717}.mutedline{border-top:1px solid var(--bd);padding-top:10px}#toast{position:fixed;z-index:40;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));display:none;background:#1f7a45;color:white;padding:12px;border-radius:11px;text-align:center;font-weight:650}#toast.er{background:#b3261e}#ov{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:22px}#ov .card{width:100%;max-width:410px}.hidden{display:none!important}@media(min-width:700px){nav{width:100%;max-width:680px;margin:0 auto;border:1px solid var(--bd);border-top:0;border-radius:0 0 14px 14px}}
+</style></head><body><div id="root"><nav id="nav"></nav><div id="pager"><div id="rail"><section class="page"><main></main></section><section class="page"><main></main></section><section class="page"><main></main></section><section class="page"><main></main></section></div></div></div><div id="toast"></div><div id="ov"></div>
 <script>
 const KEY='elektro-studium-v1',DAY=864e5,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),clamp=(v,a,b)=>Math.min(Math.max(v,a),b),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 let db={topics:[],logs:[],set:{cap:60,maxNew:3},flashcards:[]};try{const old=JSON.parse(localStorage.getItem(KEY)||'{}');db=Object.assign(db,old);db.set=Object.assign({cap:60,maxNew:3},db.set||{});db.flashcards=db.flashcards||[]}catch(e){}
@@ -18,132 +15,116 @@ const W=[.40255,1.18385,3.173,15.69105,7.1949,.5345,1.4604,.0046,1.54575,.1192,1
 function next(c,g,now){let s,d;if(c.state===0){s=W[g-1];d=d0(g)}else{let r=R(Math.max(0,(now-c.last)/DAY),c.s);d=clamp(W[7]*d0(4)+(1-W[7])*(c.d+(-W[6]*(g-3))*(10-c.d)/9),1,10);s=g===1?Math.min(c.s,W[11]*Math.pow(c.d,-W[12])*(Math.pow(c.s+1,W[13])-1)*Math.exp(W[14]*(1-r))):c.s*(1+Math.exp(W[8])*(11-c.d)*Math.pow(c.s,-W[9])*(Math.exp(W[10]*(1-r))-1)*(g===2?W[15]:1)*(g===4?W[16]:1))}s=Math.max(s,.01);return{card:{state:2,s,d,last:now,reps:c.reps+1,lapses:c.lapses+(g===1&&c.state?1:0),due:now},days:clamp(Math.round(ivl(s)),1,36500)}}
 function pace(cat,first){let from=Date.now()-90*DAY,pick=l=>l.t>from&&l.first===first;for(let set of [db.logs.filter(l=>pick(l)&&l.cat===cat),db.logs.filter(pick)])if(set.length>=5){let a=set.map(l=>Math.min(l.dur,1800)),m=a.reduce((x,y)=>x+y)/a.length;return{avg:m,sd:Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1))}}return null}function penalty(dur,p){if(!p||p.avg<=0)return 0;let ratio=dur/p.avg;if(ratio<1.5||(p.sd>0&&(dur-p.avg)/p.sd<1))return 0;return .15+.05*clamp(ratio-1.5,0,1)}
 function plan(){let now=Date.now(),end=new Date();end.setHours(23,59,59,999);let cap=db.set.cap*60,items=[],used=0,deferred=0;let due=db.topics.filter(t=>t.card.state&&t.card.due<=end.getTime()).map(t=>({t,r:R(Math.max(0,(now-t.card.last)/DAY),t.card.s),est:(pace(t.cat,false)||{avg:90}).avg})).sort((a,b)=>a.r-b.r);for(let x of due){if(used+x.est<=cap||!items.length){items.push({id:x.t.id,kind:'r',r:x.r});used+=x.est}else deferred++}if(!deferred){let day=new Date();day.setHours(0,0,0,0);let slots=db.set.maxNew-db.logs.filter(l=>l.first&&l.t>=day.getTime()).length;for(let t of db.topics.filter(t=>!t.card.state).sort((a,b)=>a.created-b.created)){let est=(pace(t.cat,true)||{avg:300}).avg;if(slots<=0||used+est>cap)break;items.push({id:t.id,kind:'n'});used+=est;slots--}}return{items,used,cap,deferred}}
-let view='study',P=null,sess=null,acc=0,since=null,cat='',flashIndex=0,flashBack=false;
-const tStart=()=>{acc=0;since=Date.now()},tPause=()=>{if(since){acc+=Date.now()-since;since=null}},tSec=()=>Math.round((acc+(since?Date.now()-since:0))/1000);document.addEventListener('visibilitychange',()=>{if(document.hidden)tPause();else if(sess&&!sess.over&&!since)since=Date.now()});setInterval(()=>{let e=$('#tm');if(sess&&!sess.over&&e)e.textContent=mmss(tSec())},1000);
-function go(v){view=v;if(v==='study'&&!sess)P=plan();draw()}function startSess(){sess={i:0,rev:P.items[0].kind==='n',done:0,sec:0,last:''};tStart();draw()}function rate(g){let it=P.items[sess.i],t=db.topics.find(x=>x.id===it.id),first=!t.card.state,now=Date.now(),dur=clamp(Math.max(1,Math.round((tPause(),acc/1000))),1,3600),n=next(t.card,g,now),pen=g>1?penalty(dur,pace(t.cat,first)):0,days=n.days;if(pen&&days>=2)days=Math.max(1,Math.round(days*(1-pen)));n.card.due=now+days*DAY;t.card=n.card;db.logs.push({tid:t.id,cat:t.cat,rating:g,dur,t:now,first});save();sess.done++;sess.sec+=dur;sess.last=`Další opakování ${days===1?'zítra':'za '+days+' dní'}.`;sess.i++;if(sess.i>=P.items.length){sess.over=true;acc=0;since=null}else{sess.rev=P.items[sess.i].kind==='n';tStart()}draw()}function end(){ask('Ukončit procvičování? Již ohodnocená témata zůstanou uložená.',()=>{tPause();sess=null;go('study')})}
-function addTopic(){let title=$('#ti').value.trim();if(!title)return toast('Doplň název tématu.',1);db.topics.push({id:crypto.randomUUID?.()||String(Date.now()),title,cat:$('#ca').value.trim(),notes:$('#no').value.trim(),created:Date.now(),card:newCard()});save();cat='';banner='Téma uloženo.';go('study')}
-let swipeDeckReady=false,swipeRefreshing=false;
-let banner='';function delTopic(id){ask('Smazat téma včetně historie?',()=>{db.topics=db.topics.filter(t=>t.id!==id);db.logs=db.logs.filter(l=>l.tid!==id);save();draw()})}function saveSet(){let c=+$('#cp').value,m=+$('#mn').value;if(!(c>=1&&c<=1440)||!(m>=0&&m<=50))return toast('Kapacita 1–1440 minut, nových témat 0–50.',1);db.set={cap:c,maxNew:m};save();toast('Nastavení uloženo.');draw()}
-function addFlash(){let q=$('#fq').value.trim(),a=$('#fa').value.trim();if(!q||!a)return toast('Vyplň otázku i odpověď.',1);db.flashcards.push({id:String(Date.now()),q,a,known:0,seen:0});save();toast('Kartička přidána.');draw()}
 function stats(){let total=db.logs.length,good=db.logs.filter(x=>x.rating>=3).length,sec=db.logs.reduce((a,x)=>a+(x.dur||0),0),mastered=db.topics.filter(t=>t.card.reps>=3).length,inProgress=db.topics.filter(t=>t.card.reps>0&&t.card.reps<3).length,started=db.topics.filter(t=>t.card.reps>0).length;return{total,good,sec,mastered,inProgress,started}}
 function topicsHTML(){return `<div class="top"><h2>Všechna témata (${db.topics.length})</h2><button class="fab" onclick="go('add')">＋ Přidat téma</button></div><div class="card">${db.topics.length?db.topics.slice().reverse().map(t=>`<div class="item"><div><b>${esc(t.title)}</b><div class="mu">${esc(t.cat||'Bez kategorie')} · ${t.card.reps>=3?'zvládnuté':t.card.reps>0?'rozpracované':'nové'}</div></div><button class="l" onclick="delTopic('${t.id}')">Smazat</button></div>`).join(''):'<div class="mu">Zatím žádná témata.</div>'}</div>`}
-function draw(){let nav=[['study','Studium'],['cards','Kartičky'],['stats','Statistiky'],['set','Nastavení']];$('#nav').innerHTML='<span id="navBubble" aria-hidden="true"></span>'+nav.map(([v,l])=>`<button class="${view===v?'on':''}" onclick="go('${v}')">${l}</button>`).join('');syncNavBubble();let A=$('#app'),b=banner?`<div class="ban">${esc(banner)}</div>`:'';banner='';
-if(view==='add'){let cats=[...new Set(db.topics.map(t=>t.cat).filter(Boolean))].sort();A.innerHTML=`<h1>Nové téma</h1>${b}<div class="card"><label>Název tématu</label><input id="ti" placeholder="Např. Neinvertující zesilovač"><label>Kategorie</label><input id="ca" value="${esc(cat)}" placeholder="Např. Elektronika"><label>Poznámky a klíčové body</label><textarea id="no" placeholder="Pojmy, vzorce, postup…"></textarea><button onclick="addTopic()">Uložit téma</button></div>`}
-else if(view==='set')A.innerHTML=`<h1>Nastavení</h1><div class="card"><label>Denní kapacita studia (minuty)</label><input id="cp" type="number" value="${db.set.cap}"><label>Nových témat denně (maximum)</label><input id="mn" type="number" value="${db.set.maxNew}"><button onclick="saveSet()">Uložit nastavení</button></div><div class="mu">Data se ukládají přímo v tomto zařízení. Na jiném zařízení se automaticky nesynchronizují.</div>`;
-else if(view==='study'&&!sess){P=plan();let r=P.items.filter(i=>i.kind==='r').length,n=P.items.length-r;A.innerHTML=`<h1>Dnešní plán</h1>${b}<div class="card">${P.items.length?`<h2>${r} opakování${n?' + '+n+' nových témat':''}</h2><div class="mu">Odhad ${Math.max(1,Math.round(P.used/60))} min z ${Math.round(P.cap/60)} min denní kapacity.</div>${P.deferred?`<div class="mu">Dalších ${P.deferred} opakování zůstává na další dny.</div>`:''}<button onclick="startSess()">Začít studium (${P.items.length})</button>`:`<h2>Dnes není nic k opakování</h2><div class="mu">Přidej nové téma nebo si odpočiň.</div>`}</div>${topicsHTML()}`}
-else if(view==='study'&&sess?.over)A.innerHTML=`<h1>Hotovo</h1><div class="card"><h2>${sess.done} témat za ${mmss(sess.sec)}</h2><div class="mu">${esc(sess.last)}</div><button onclick="sess=null;go('study')">Zpět na plán</button></div>`;
-else if(view==='study'&&sess){let it=P.items[sess.i],t=db.topics.find(x=>x.id===it.id);A.innerHTML=`<div class="top"><span>Téma ${sess.i+1} / ${P.items.length}</span><span id="tm">${mmss(tSec())}</span><button class="l" onclick="end()">Ukončit</button></div>${sess.last?`<div class="ban">${esc(sess.last)}</div>`:''}<div class="card"><div><span class="bd ${it.kind==='n'?'p':''}">${it.kind==='n'?'Nové téma':'Opakování'}</span>${t.cat?` <span class="bd">${esc(t.cat)}</span>`:''}</div><h2>${esc(t.title)}</h2>${sess.rev?`<div class="sum">${esc(t.notes)||'K tématu nejsou poznámky.'}</div>`:`<div class="mu">Zkus si vybavit klíčové pojmy a vzorce, pak odkryj poznámky.</div><button onclick="sess.rev=true;draw()">Ukázat poznámky</button>`}</div>${sess.rev?`<div class="mu" style="text-align:center">Jak dobře sis to vybavil/a?</div><div class="row">${['Znovu','Těžké','Dobré','Snadné'].map((l,i)=>`<button class="r${i+1}" onclick="rate(${i+1})">${l}</button>`).join('')}</div>`:''}`}
-else if(view==='cards'){let c=db.flashcards;if(!c.length)A.innerHTML=`<h1>Kartičky</h1><div class="card"><div class="mu">Vytvářej si vlastní kartičky s otázkou a odpovědí.</div><label>Otázka / přední strana</label><input id="fq" placeholder="Co je Ohmův zákon?"><label>Odpověď / zadní strana</label><textarea id="fa" placeholder="U = R · I"></textarea><button onclick="addFlash()">Přidat kartičku</button></div>`;else{flashIndex=clamp(flashIndex,0,c.length-1);let f=c[flashIndex];A.innerHTML=`<h1>Kartičky</h1><div class="mu">${flashIndex+1} z ${c.length} · Klepnutím otočíš kartičku</div><div class="flash" onclick="flashBack=!flashBack;draw()">${esc(flashBack?f.a:f.q)}</div><button class="o" onclick="flashBack=!flashBack;draw()">${flashBack?'Zobrazit otázku':'Ukázat odpověď'}</button><div class="row"><button class="o" onclick="flashIndex=(flashIndex+c.length-1)%c.length;flashBack=false;draw()">Předchozí</button><button onclick="flashIndex=(flashIndex+1)%c.length;flashBack=false;draw()">Další</button></div><div class="row"><button class="o" onclick="f.seen++;f.known++;save();flashIndex=(flashIndex+1)%c.length;flashBack=false;draw()">Umím</button><button class="d" onclick="f.seen++;save();flashIndex=(flashIndex+1)%c.length;flashBack=false;draw()">Ještě procvičit</button></div><div class="mutedline mu">${c.length} kartiček celkem</div><button class="o" onclick="view='cardadd';draw()">＋ Přidat kartičku</button>`}}
-else if(view==='cardadd')A.innerHTML=`<h1>Nová kartička</h1><div class="card"><label>Otázka</label><input id="fq"><label>Odpověď</label><textarea id="fa"></textarea><button onclick="addFlash();view='cards';draw()">Uložit kartičku</button></div>`;
-else if(view==='stats'){let s=stats(),pct=s.total?Math.round(s.good/s.total*100):0,now=new Date(),days=Array.from({length:28},(_,i)=>{let d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-(27-i));let count=db.logs.filter(l=>new Date(l.t).toDateString()===d.toDateString()).length;return {d,count}}),max=Math.max(1,...days.map(x=>x.count));A.innerHTML=`<h1>Statistiky a pokrok</h1><div class="grid2"><div class="metric"><strong>${s.total}</strong><span>Opakování</span></div><div class="metric"><strong>${mmss(s.sec)}</strong><span>Čas procvičování</span></div><div class="metric"><strong>${s.inProgress}</strong><span>Rozpracovaná témata</span></div><div class="metric"><strong>${s.mastered}</strong><span>Zvládnutá témata</span></div><div class="metric"><strong>${pct}%</strong><span>Úspěšnost opakování</span></div><div class="metric"><strong>${s.started}/${db.topics.length}</strong><span>Začatá témata celkem</span></div></div><div class="card"><h2>Pokrok v tématech</h2><div class="progress"><i style="width:${db.topics.length?s.mastered/db.topics.length*100:0}%"></i></div><div class="mu">Rozpracované = alespoň jedno procvičení, zvládnuté = alespoň tři procvičení. Nová témata se nezapočítávají mezi rozpracovaná.</div><div class="item"><span>Rozpracovaná</span><b>${s.inProgress}</b></div><div class="item"><span>Zvládnutá</span><b>${s.mastered}</b></div></div><div class="card"><h2>Kalendář učení · posledních 28 dní</h2><div class="mu">Číslo v políčku ukazuje počet procvičení v daný den.</div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">${days.map(x=>`<div title="${x.d.toLocaleDateString('cs-CZ')}: ${x.count} opakování" style="min-width:0;aspect-ratio:1;border-radius:7px;background:${x.count?'rgba(245,181,197,'+(0.22+0.68*x.count/max)+')':'#252525'};border:1px solid #444;display:flex;align-items:center;justify-content:center;color:${x.count?'#21151a':'#aaa'};font-size:11px">${x.d.getDate()}</div>`).join('')}</div><div class="mu">${days.filter(x=>x.count>0).length} aktivních dní z 28</div></div>`}
-drawNavOnly();if(swipeDeckReady&&!swipeRefreshing)refreshSwipeNeighbors();}
-function drawNavOnly(){let nav=[['study','Studium'],['cards','Kartičky'],['stats','Statistiky'],['set','Nastavení']];$('#nav').innerHTML='<span id="navBubble" aria-hidden="true"></span>'+nav.map(([v,l])=>`<button class="${view===v?'on':''}" onclick="if(sess&&view==='study')end();else go('${v}')">${l}</button>`).join('');syncNavBubble()}
-function syncNavBubble(progress){const b=document.getElementById('navBubble');if(!b)return;const i=Math.max(0,Math.min(3,progress===undefined?tabs.indexOf(view):progress));b.style.transition=progress===undefined?'transform 420ms cubic-bezier(.22,.75,.2,1)':'none';b.style.transform=`translateX(${i*100}%)`}
-// Skutečný třípanelový swipe: předchozí, aktuální a následující obrazovka.
-const tabs=['study','cards','stats','set'];
-let swipeStart=null,swipeLastX=0,swipeLastT=0,swipeDx=0,swipeDy=0,swipeActive=false,swipeVelocity=0,swipeSuppressClick=false,swipeAnimating=false;
-const liveShell=document.getElementById('shell');
-const liveNav=document.getElementById('nav'), liveMain=document.getElementById('app');
-const swipeViewport=document.createElement('div');swipeViewport.id='swipeViewport';
-const swipeRail=document.createElement('div');swipeRail.id='swipeRail';
-const pagePrev=document.createElement('section');pagePrev.className='swipePage ghost';pagePrev.setAttribute('aria-hidden','true');
-const pageCurrent=document.createElement('section');pageCurrent.className='swipePage current';
-const pageNext=document.createElement('section');pageNext.className='swipePage ghost';pageNext.setAttribute('aria-hidden','true');
-const pageParent=liveShell.parentNode;pageParent.insertBefore(liveNav,liveShell);pageParent.insertBefore(swipeViewport,liveShell);swipeViewport.appendChild(swipeRail);swipeRail.append(pagePrev,pageCurrent,pageNext);pageCurrent.appendChild(liveMain);liveShell.remove();swipeDeckReady=true;
+function setHTML(){return `<h1>Nastavení</h1><div class="card"><label>Denní kapacita studia (minuty)</label><input id="cp" type="number" value="${db.set.cap}"><label>Nových témat denně (maximum)</label><input id="mn" type="number" value="${db.set.maxNew}"><button onclick="saveSet()">Uložit nastavení</button></div><div class="mu">Data se ukládají přímo v tomto zařízení. Na jiném zařízení se automaticky nesynchronizují.</div>`}
+function planHTML(b){P=plan();let r=P.items.filter(i=>i.kind==='r').length,n=P.items.length-r;return `<h1>Dnešní plán</h1>${b}<div class="card">${P.items.length?`<h2>${r} opakování${n?' + '+n+' nových témat':''}</h2><div class="mu">Odhad ${Math.max(1,Math.round(P.used/60))} min z ${Math.round(P.cap/60)} min denní kapacity.</div>${P.deferred?`<div class="mu">Dalších ${P.deferred} opakování zůstává na další dny.</div>`:''}<button onclick="startSess()">Začít studium (${P.items.length})</button>`:`<h2>Dnes není nic k opakování</h2><div class="mu">Přidej nové téma nebo si odpočiň.</div>`}</div>${topicsHTML()}`}
+function overHTML(){return `<h1>Hotovo</h1><div class="card"><h2>${sess.done} témat za ${mmss(sess.sec)}</h2><div class="mu">${esc(sess.last)}</div><button onclick="sess=null;go('study')">Zpět na plán</button></div>`}
+function sessHTML(){let it=P.items[sess.i],t=db.topics.find(x=>x.id===it.id);return `<div class="top"><span>Téma ${sess.i+1} / ${P.items.length}</span><span id="tm">${mmss(tSec())}</span><button class="l" onclick="end()">Ukončit</button></div>${sess.last?`<div class="ban">${esc(sess.last)}</div>`:''}<div class="card"><div><span class="bd ${it.kind==='n'?'p':''}">${it.kind==='n'?'Nové téma':'Opakování'}</span>${t.cat?` <span class="bd">${esc(t.cat)}</span>`:''}</div><h2>${esc(t.title)}</h2>${sess.rev?`<div class="sum">${esc(t.notes)||'K tématu nejsou poznámky.'}</div>`:`<div class="mu">Zkus si vybavit klíčové pojmy a vzorce, pak odkryj poznámky.</div><button onclick="sess.rev=true;draw()">Ukázat poznámky</button>`}</div>${sess.rev?`<div class="mu" style="text-align:center">Jak dobře sis to vybavil/a?</div><div class="row">${['Znovu','Těžké','Dobré','Snadné'].map((l,i)=>`<button class="r${i+1}" onclick="rate(${i+1})">${l}</button>`).join('')}</div>`:''}`}
+function statsHTML(){let s=stats(),pct=s.total?Math.round(s.good/s.total*100):0,now=new Date(),days=Array.from({length:28},(_,i)=>{let d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-(27-i));let count=db.logs.filter(l=>new Date(l.t).toDateString()===d.toDateString()).length;return {d,count}}),max=Math.max(1,...days.map(x=>x.count));return `<h1>Statistiky a pokrok</h1><div class="grid2"><div class="metric"><strong>${s.total}</strong><span>Opakování</span></div><div class="metric"><strong>${mmss(s.sec)}</strong><span>Čas procvičování</span></div><div class="metric"><strong>${s.inProgress}</strong><span>Rozpracovaná témata</span></div><div class="metric"><strong>${s.mastered}</strong><span>Zvládnutá témata</span></div><div class="metric"><strong>${pct}%</strong><span>Úspěšnost opakování</span></div><div class="metric"><strong>${s.started}/${db.topics.length}</strong><span>Začatá témata celkem</span></div></div><div class="card"><h2>Pokrok v tématech</h2><div class="progress"><i style="width:${db.topics.length?s.mastered/db.topics.length*100:0}%"></i></div><div class="mu">Rozpracované = alespoň jedno procvičení, zvládnuté = alespoň tři procvičení. Nová témata se nezapočítávají mezi rozpracovaná.</div><div class="item"><span>Rozpracovaná</span><b>${s.inProgress}</b></div><div class="item"><span>Zvládnutá</span><b>${s.mastered}</b></div></div><div class="card"><h2>Kalendář učení · posledních 28 dní</h2><div class="mu">Číslo v políčku ukazuje počet procvičení v daný den.</div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">${days.map(x=>`<div title="${x.d.toLocaleDateString('cs-CZ')}: ${x.count} opakování" style="min-width:0;aspect-ratio:1;border-radius:7px;background:${x.count?'rgba(245,181,197,'+(0.22+0.68*x.count/max)+')':'#252525'};border:1px solid #444;display:flex;align-items:center;justify-content:center;color:${x.count?'#21151a':'#aaa'};font-size:11px">${x.d.getDate()}</div>`).join('')}</div><div class="mu">${days.filter(x=>x.count>0).length} aktivních dní z 28</div></div>`}
+const tabs=['study','cards','stats','set'],NAV=[['study','Studium'],['cards','Kartičky'],['stats','Statistiky'],['set','Nastavení']];
+let view='study',P=null,sess=null,acc=0,since=null,cat='',flashIndex=0,flashBack=false,banner='',studySub='main',cardSub='main',lastDay=new Date().toDateString();
+const tStart=()=>{acc=0;since=Date.now()},tPause=()=>{if(since){acc+=Date.now()-since;since=null}},tSec=()=>Math.round((acc+(since?Date.now()-since:0))/1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)tPause();else{if(sess&&!sess.over&&!since)since=Date.now();if(lastDay!==new Date().toDateString())draw()}});
+setInterval(()=>{let e=$('#tm');if(sess&&!sess.over&&e)e.textContent=mmss(tSec())},1000);
 
-function makeSnapshot(targetView){
-  if(!targetView)return '';
-  const savedView=view,savedPlan=P,savedBanner=banner;
-  const host=document.createElement('div');
-  host.style.cssText=`position:fixed;left:-200vw;top:0;width:${Math.max(320,window.innerWidth)}px;min-height:100vh;visibility:hidden;pointer-events:none;z-index:-1;overflow:hidden;background:var(--bg)`;
-  host.innerHTML='<div id="shell"><nav id="nav"></nav><main id="app"></main></div>';
-  document.body.insertBefore(host,document.body.firstChild);
-  try{
-    view=targetView;
-    draw();
-    const html=host.querySelector('#app').innerHTML;
-    const holder=document.createElement('div');holder.innerHTML=html;
-    holder.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-    holder.querySelectorAll('[onclick]').forEach(el=>el.removeAttribute('onclick'));
-    holder.querySelectorAll('input,textarea,select,button,[contenteditable="true"]').forEach(el=>{el.setAttribute('tabindex','-1');el.setAttribute('aria-hidden','true')});
-    return holder.innerHTML;
-  } finally {
-    host.remove();view=savedView;P=savedPlan;banner=savedBanner;
-  }
+// ---------- Akce ----------
+function startSess(){sess={i:0,rev:P.items[0].kind==='n',done:0,sec:0,last:''};tStart();draw()}
+function rate(g){let it=P.items[sess.i],t=db.topics.find(x=>x.id===it.id),first=!t.card.state,now=Date.now(),dur=clamp(Math.max(1,Math.round((tPause(),acc/1000))),1,3600),n=next(t.card,g,now),pen=g>1?penalty(dur,pace(t.cat,first)):0,days=n.days;if(pen&&days>=2)days=Math.max(1,Math.round(days*(1-pen)));n.card.due=now+days*DAY;t.card=n.card;db.logs.push({tid:t.id,cat:t.cat,rating:g,dur,t:now,first});save();sess.done++;sess.sec+=dur;sess.last=`Další opakování ${days===1?'zítra':'za '+days+' dní'}.`;sess.i++;if(sess.i>=P.items.length){sess.over=true;acc=0;since=null}else{sess.rev=P.items[sess.i].kind==='n';tStart()}draw()}
+function end(i){ask('Ukončit procvičování? Již ohodnocená témata zůstanou uložená.',()=>{tPause();sess=null;studySub='main';draw();animateTo(i===undefined?0:i)})}
+function addTopic(){let title=$('#ti').value.trim();if(!title)return toast('Doplň název tématu.',1);db.topics.push({id:crypto.randomUUID?.()||String(Date.now()),title,cat:$('#ca').value.trim(),notes:$('#no').value.trim(),created:Date.now(),card:newCard()});save();cat='';banner='Téma uloženo.';studySub='main';draw()}
+function delTopic(id){ask('Smazat téma včetně historie?',()=>{db.topics=db.topics.filter(t=>t.id!==id);db.logs=db.logs.filter(l=>l.tid!==id);save();draw()})}
+function saveSet(){let c=+$('#cp').value,m=+$('#mn').value;if(!(c>=1&&c<=1440)||!(m>=0&&m<=50))return toast('Kapacita 1–1440 minut, nových témat 0–50.',1);db.set={cap:c,maxNew:m};save();toast('Nastavení uloženo.');draw()}
+function addFlash(){let q=$('#fq').value.trim(),a=$('#fa').value.trim();if(!q||!a)return toast('Vyplň otázku i odpověď.',1);db.flashcards.push({id:String(Date.now()),q,a,known:0,seen:0});save();toast('Kartička přidána.');cardSub='main';draw()}
+function flip(){flashBack=!flashBack;draw()}
+function flashMove(d){let n=db.flashcards.length;if(!n)return;flashIndex=(flashIndex+d+n)%n;flashBack=false;draw()}
+function flashMark(known){let f=db.flashcards[flashIndex];if(!f)return;f.seen++;if(known)f.known++;save();flashMove(1)}
+
+// ---------- Obsah jednotlivých stránek ----------
+function addHTML(b){return `<h1>Nové téma</h1>${b}<div class="card"><label>Název tématu</label><input id="ti" placeholder="Např. Neinvertující zesilovač"><label>Kategorie</label><input id="ca" value="${esc(cat)}" placeholder="Např. Elektronika"><label>Poznámky a klíčové body</label><textarea id="no" placeholder="Pojmy, vzorce, postup…"></textarea><button onclick="addTopic()">Uložit téma</button><button class="o" onclick="studySub='main';draw()">Zpět</button></div>`}
+function studyHTML(){let b=banner?`<div class="ban">${esc(banner)}</div>`:'';banner='';if(studySub==='add')return addHTML(b);if(!sess)return planHTML(b);if(sess.over)return overHTML();return sessHTML()}
+function cardsHTML(){let c=db.flashcards;
+  if(cardSub==='add')return `<h1>Nová kartička</h1><div class="card"><label>Otázka</label><input id="fq"><label>Odpověď</label><textarea id="fa"></textarea><button onclick="addFlash()">Uložit kartičku</button><button class="o" onclick="cardSub='main';draw()">Zpět</button></div>`;
+  if(!c.length)return `<h1>Kartičky</h1><div class="card"><div class="mu">Vytvářej si vlastní kartičky s otázkou a odpovědí.</div><label>Otázka / přední strana</label><input id="fq" placeholder="Co je Ohmův zákon?"><label>Odpověď / zadní strana</label><textarea id="fa" placeholder="U = R · I"></textarea><button onclick="addFlash()">Přidat kartičku</button></div>`;
+  flashIndex=clamp(flashIndex,0,c.length-1);let f=c[flashIndex];
+  return `<h1>Kartičky</h1><div class="mu">${flashIndex+1} z ${c.length} · Klepnutím otočíš kartičku</div><div class="flash" onclick="flip()">${esc(flashBack?f.a:f.q)}</div><button class="o" onclick="flip()">${flashBack?'Zobrazit otázku':'Ukázat odpověď'}</button><div class="row"><button class="o" onclick="flashMove(-1)">Předchozí</button><button onclick="flashMove(1)">Další</button></div><div class="row"><button class="o" onclick="flashMark(true)">Umím</button><button class="d" onclick="flashMark(false)">Ještě procvičit</button></div><div class="mutedline mu">${c.length} kartiček celkem</div><button class="o" onclick="cardSub='add';draw()">＋ Přidat kartičku</button>`}
+const renderers=[studyHTML,cardsHTML,statsHTML,setHTML],mains=[...document.querySelectorAll('#rail .page > main')];
+function draw(){renderers.forEach((fn,i)=>{mains[i].innerHTML=fn()});lastDay=new Date().toDateString()}
+
+// ---------- Navigace: jeden společný posuvník (progress 0–3) řídí stránky, bublinu i barvu písmen ----------
+const nav=$('#nav'),rail=$('#rail'),pager=$('#pager');
+nav.innerHTML='<span id="navBubble" aria-hidden="true"></span>'+NAV.map(([,l],i)=>`<button data-i="${i}">${l}</button>`).join('')+'<div id="navHi" aria-hidden="true">'+NAV.map(([,l])=>`<span>${l}</span>`).join('')+'</div>';
+const bubble=$('#navBubble'),hi=$('#navHi');
+nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>navTap(+b.dataset.i)));
+let progress=0,raf=0;
+function setProgress(p){
+  progress=p;
+  rail.style.transform=`translate3d(${-p*25}%,0,0)`;
+  bubble.style.transform=`translate3d(${p*100}%,0,0)`;
+  // Růžový text je kopie popisků oříznutá přesně na obdélník bubliny: písmeno může být vybarvené třeba z poloviny.
+  const w=nav.clientWidth,cell=(w-8)/4,l=4+p*cell,r=w-l-cell,clip=`inset(22px ${r}px 8px ${l}px round 11px)`;
+  hi.style.webkitClipPath=clip;hi.style.clipPath=clip;
 }
-function refreshSwipeNeighbors(){
-  if(!swipeDeckReady||swipeRefreshing)return;
-  swipeRefreshing=true;
-  try{
-    const idx=tabs.indexOf(view);
-    pagePrev.innerHTML=idx>0?`<div class="snapshot">${makeSnapshot(tabs[idx-1])}</div>`:'';
-    pageNext.innerHTML=idx>=0&&idx<tabs.length-1?`<div class="snapshot">${makeSnapshot(tabs[idx+1])}</div>`:'';
-  }finally{swipeRefreshing=false;}
+const ease=t=>1-Math.pow(1-t,4);
+function settle(i){view=tabs[i];nav.querySelectorAll('button').forEach((b,j)=>j===i?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function animateTo(target){
+  cancelAnimationFrame(raf);raf=0;target=clamp(Math.round(target),0,3);
+  const from=progress,dist=Math.abs(target-from);
+  if(dist<.001){setProgress(target);settle(target);return}
+  const dur=clamp(230+210*dist,260,560),t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/dur);setProgress(from+(target-from)*ease(k));if(k<1)raf=requestAnimationFrame(step);else{raf=0;settle(target)}};
+  raf=requestAnimationFrame(step);
 }
-function centerRail(noTransition=true){
-  if(noTransition)swipeRail.style.transition='none';
-  swipeRail.style.transform='translate3d(-33.333333%,0,0)';
-  if(noTransition){void swipeRail.offsetWidth;swipeRail.style.transition='';}
+function go(v){if(v==='add'){studySub='add';draw();animateTo(0)}else if(v==='study'){studySub='main';draw();animateTo(0)}else{let i=tabs.indexOf(v);if(i>=0)animateTo(i)}}
+function navTap(i){
+  if(sess&&!sess.over){end(i);return}
+  const cur=Math.round(progress);
+  if(i===cur&&i===0&&studySub==='add'){studySub='main';draw();return}
+  if(i===cur&&i===1&&cardSub==='add'){cardSub='main';draw();return}
+  animateTo(i);
 }
-function resetSwipe(){swipeStart=null;swipeActive=false;swipeDx=0;swipeDy=0;swipeVelocity=0;}
-function settleSwipe(targetIndex,dx){
-  const currentIndex=tabs.indexOf(view),hasTarget=targetIndex>=0&&targetIndex<tabs.length;
-  const targetPos=hasTarget?(dx<0?'-66.666667%':'0%'):'-33.333333%';
-  swipeAnimating=true;
-  swipeRail.style.transition='transform 420ms cubic-bezier(.22,.75,.2,1)';
-  syncNavBubble(hasTarget?targetIndex:currentIndex);
-  swipeRail.style.transform=`translate3d(${targetPos},0,0)`;
-  const finish=()=>{
-    swipeRail.removeEventListener('transitionend',onEnd);
-    if(hasTarget&&targetIndex!==currentIndex){
-      view=tabs[targetIndex];if(view==='study'&&!sess)P=plan();draw();
-    }
-    centerRail(true);syncNavBubble();swipeAnimating=false;
-  };
-  const onEnd=e=>{if(e.target===swipeRail&&e.propertyName==='transform')finish()};
-  swipeRail.addEventListener('transitionend',onEnd);
-  setTimeout(()=>{if(swipeAnimating)finish()},340);
-}
-swipeViewport.addEventListener('touchstart',e=>{
-  if(e.touches.length!==1||swipeAnimating||(sess&&!sess.over)||!tabs.includes(view)){resetSwipe();return;}
-  const target=e.target;
-  if(target.closest('input,textarea,select,[contenteditable="true"]')){resetSwipe();return;}
-  const t=e.touches[0],now=performance.now();
-  swipeStart={x:t.clientX,y:t.clientY,time:now};swipeLastX=t.clientX;swipeLastT=now;swipeDx=0;swipeDy=0;swipeActive=false;swipeVelocity=0;
-  swipeRail.style.transition='none';
+
+// ---------- Tažení prstem ----------
+let ts=null,lock=null,samples=[],suppressClick=false;
+pager.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1||(sess&&!sess.over)){ts=null;return}
+  if(e.target.closest('input,textarea,select,[contenteditable="true"]')){ts=null;return}
+  const t=e.touches[0];
+  if(raf){cancelAnimationFrame(raf);raf=0} // chytit rozjetou animaci prstem
+  ts={x:t.clientX,y:t.clientY,p0:progress};lock=null;samples=[{x:t.clientX,t:performance.now()}];
 },{passive:true});
-swipeViewport.addEventListener('touchmove',e=>{
-  if(!swipeStart||e.touches.length!==1||swipeAnimating)return;
-  const t=e.touches[0],now=performance.now(),dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;
-  if(!swipeActive){
-    if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)*1.12){resetSwipe();return;}
-    if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.12)swipeActive=true;
+pager.addEventListener('touchmove',e=>{
+  if(!ts||e.touches.length!==1)return;
+  const t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;
+  if(!lock){
+    if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)*1.12){lock='v';return}
+    if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.12)lock='h';
   }
-  if(!swipeActive)return;
-  const idx=tabs.indexOf(view),atLeftEnd=idx===0&&dx>0,atRightEnd=idx===tabs.length-1&&dx<0;
-  const applied=(atLeftEnd||atRightEnd)?dx*.22:dx;
-  swipeDx=dx;swipeDy=dy;swipeVelocity=(t.clientX-swipeLastX)/Math.max(1,now-swipeLastT);swipeLastX=t.clientX;swipeLastT=now;
-  swipeRail.style.transform=`translate3d(calc(-33.333333% + ${applied}px),0,0)`;
-  const navProgress=idx-dx/Math.max(1,swipeViewport.clientWidth||window.innerWidth);
-  syncNavBubble((idx===0&&dx>0)||(idx===3&&dx<0)?idx:navProgress);
+  if(lock!=='h')return;
+  const W=pager.clientWidth||innerWidth;let p=ts.p0-dx/W;
+  p=p<0?p*.22:p>3?3+(p-3)*.22:p; // na krajích gumový odpor
+  setProgress(p);
+  const now=performance.now();samples.push({x:t.clientX,t:now});while(samples.length>2&&now-samples[0].t>100)samples.shift();
   if(e.cancelable)e.preventDefault();
 },{passive:false});
-function endSwipe(cancelled=false){
-  if(!swipeStart)return;
-  const dx=swipeDx,active=swipeActive,idx=tabs.indexOf(view),width=swipeViewport.clientWidth||window.innerWidth;
-  const velocity=swipeVelocity;
-  resetSwipe();
-  if(!active||cancelled){settleSwipe(-1,0);return;}
-  const dir=dx<0?1:-1,target=idx+dir;
-  const distanceCommit=Math.abs(dx)>=Math.max(64,width*.19);
-  const flickCommit=Math.abs(velocity)>=.42&&Math.abs(dx)>=28;
-  const commit=(distanceCommit||flickCommit)&&target>=0&&target<tabs.length;
-  swipeSuppressClick=true;setTimeout(()=>{swipeSuppressClick=false},500);
-  settleSwipe(commit?target:-1,dx);
+function endTouch(cancelled){
+  if(!ts)return;const was=lock,s=ts;ts=null;lock=null;
+  if(was!=='h'){const r=Math.round(progress);if(Math.abs(progress-r)>.001)animateTo(r);return}
+  suppressClick=true;setTimeout(()=>{suppressClick=false},450);
+  // Pomalé tažení: stránka přeskočí k té straně, ke které je blíž (víc než půlka šířky).
+  let target=clamp(Math.round(progress),0,3);
+  // Rychlý švih: stačí krátká vzdálenost ve směru švihu.
+  if(!cancelled&&samples.length>1){
+    const a=samples[0],b=samples[samples.length-1],dt=b.t-a.t,v=dt>0?(b.x-a.x)/dt:0,dx=b.x-s.x;
+    if(Math.abs(v)>=.5&&Math.abs(dx)>=24&&Math.sign(v)===Math.sign(dx))target=clamp(Math.round(s.p0)+(v<0?1:-1),0,3);
+  }
+  animateTo(target);
 }
-swipeViewport.addEventListener('touchend',()=>endSwipe(false),{passive:true});
-swipeViewport.addEventListener('touchcancel',()=>endSwipe(true),{passive:true});
-swipeViewport.addEventListener('click',e=>{if(swipeSuppressClick){e.preventDefault();e.stopImmediatePropagation();}},true);
-window.addEventListener('resize',()=>{if(!swipeAnimating)refreshSwipeNeighbors()});
-P=plan();draw();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+pager.addEventListener('touchend',()=>endTouch(false),{passive:true});
+pager.addEventListener('touchcancel',()=>endTouch(true),{passive:true});
+pager.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation()}},true);
+window.addEventListener('resize',()=>setProgress(progress));
+
+draw();setProgress(0);settle(0);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
